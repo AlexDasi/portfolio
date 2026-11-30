@@ -2988,3 +2988,19 @@ html.tema-dia body { --acento-texto: color-mix(in srgb, var(--accent-color) 40%,
   .pagina-uxui--pisos .ux__seccion { margin-bottom: 8px; }
   .pagina-uxui--pisos .ux__piso-casos { padding-top: calc(64px + env(safe-area-inset-top)); padding-bottom: 16px; }
 }
+
+// v45 (Alex, 30/11: «no me gusta la cortina de cómo cambia de imagen; baja una y sube la otra, queda raro: más fluido»):
+// fundido cruzado. La que se va y la que llega se mezclan a la vez; la que llega se asienta con un zoom muy leve (1,04 → 1).
+@media (min-width: 1281px) {
+  // la que llega se funde ENCIMA; la de debajo se queda entera hasta que la tapa (sin el bajón al fondo a mitad)
+  .uxe__caso { z-index: 0; transition: opacity .2s ease .45s, visibility 0s linear .65s !important; }
+  .uxe__caso.is-on { z-index: 1; transition: opacity .5s ease, visibility 0s !important; }
+  .uxe__caso .uxe__img { clip-path: inset(0 0 0 0 round 10px) !important; transition: none !important; overflow: hidden; }
+  .uxe__caso .uxe__img img { scale: 1.04; transition: scale 1.1s cubic-bezier(.22, 1, .36, 1) !important; }
+  .uxe__caso.is-on .uxe__img img { scale: 1; }
+  .uxe__caso .uxe__info { opacity: 0; transition: opacity .25s ease !important; }
+  .uxe__caso.is-on .uxe__info { opacity: 1; transition: opacity .45s ease .12s !important; }
+}
+@media (min-width: 1281px) and (prefers-reduced-motion: reduce) {
+  .uxe__caso, .uxe__caso.is-on, .uxe__caso .uxe__img img { transition: none !important; }
+}

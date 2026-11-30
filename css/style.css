@@ -9389,6 +9389,41 @@ html.tema-dia body {
     padding-bottom: 16px;
   }
 }
+@media (min-width: 1281px) {
+  .uxe__caso {
+    z-index: 0;
+    transition: opacity 0.2s ease 0.45s, visibility 0s linear 0.65s !important;
+  }
+  .uxe__caso.is-on {
+    z-index: 1;
+    transition: opacity 0.5s ease, visibility 0s !important;
+  }
+  .uxe__caso .uxe__img {
+    clip-path: inset(0 0 0 0 round 10px) !important;
+    transition: none !important;
+    overflow: hidden;
+  }
+  .uxe__caso .uxe__img img {
+    scale: 1.04;
+    transition: scale 1.1s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+  .uxe__caso.is-on .uxe__img img {
+    scale: 1;
+  }
+  .uxe__caso .uxe__info {
+    opacity: 0;
+    transition: opacity 0.25s ease !important;
+  }
+  .uxe__caso.is-on .uxe__info {
+    opacity: 1;
+    transition: opacity 0.45s ease 0.12s !important;
+  }
+}
+@media (min-width: 1281px) and (prefers-reduced-motion: reduce) {
+  .uxe__caso, .uxe__caso.is-on, .uxe__caso .uxe__img img {
+    transition: none !important;
+  }
+}
 /* CANVAS */
 canvas {
   z-index: 0;

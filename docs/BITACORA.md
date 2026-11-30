@@ -996,3 +996,7 @@ Descargadas por el conector de Unsplash (queda registrada la descarga). Descarta
 - Los cinco casos en un solo piso con slider lateral, como el de la primera web: scroll horizontal nativo con imán, contador 01 / 05, barras de progreso y flechas (js/ux-slider.js). Producto en móvil = portada · casos · Hablamos.
 - QA: iPhone 13 (día y noche), SE e iPad Mini; en SE el titular estiraba la página (main a 379 px): arreglado.
 - Marcha atrás: 47fc93f (v43).
+
+## 2026-11-30 — v45 · Producto (escritorio): fundido entre portadas en vez de cortina (ATELIER conv. 1530)
+- Alex: «no me gusta la cortina de cómo cambia de imagen; baja una y sube la otra, queda raro: más fluido». La portada que llega se funde encima (.5 s) con un zoom levísimo 1,04 → 1; la de debajo se queda entera hasta que la tapa y luego se va (sin el bajón al fondo a mitad). Textos: el que se va .25 s, el que llega .45 s con .12 s de retraso.
+- Marcha atrás: 885a39c (v44).
