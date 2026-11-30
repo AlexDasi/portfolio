@@ -99,9 +99,25 @@ $resumen = static function (array $C, int $k) use ($L) { $r = $C['resumen'][$k] 
             <p class="ux__lead"><?php echo $e($T['ux_t']); ?></p>
             <p class="ux__texto"><?php echo $e($T['ux_p']); ?></p>
         </div>
+        <?php /* v44 (Alex, 23/11 → 30/11 «sí»): en la portada de Producto, la esfera otra vez «haciendo de las suyas»,
+           grande y medio cortada por el borde, con la piel de la visita (js/esfera.js la carga al verse y la pausa al salir) */ ?>
+        <?php if ($vistaPisos): ?><span class="sm__habla-bola ux__esfera" data-esfera-habla aria-hidden="true"></span><?php endif; ?>
     </header>
 
+    <?php /* v44 (Alex: «los proyectos, en un slider lateral, parecido al de la primera web»): en móvil los cinco casos van en
+       un solo piso que se pasa con el dedo, con contador, nombre, barras de progreso y flechas (js/ux-slider.js) */ ?>
+    <section class="ux__piso-casos" data-ux-slider>
     <h2 class="ux__seccion"><?php echo $e($U['casos']); ?> <span><?php echo str_pad((string) count($T['casos']), 2, '0', STR_PAD_LEFT); ?></span></h2>
+    <?php if ($vistaPisos): ?>
+    <div class="ux__nav" aria-label="<?php echo $es ? 'Navegación de casos' : 'Case navigation'; ?>">
+        <p class="ux__nav-estado" aria-live="polite"><span data-ux-n>01</span><span class="ux__nav-total">/ <?php echo str_pad((string) count($T['casos']), 2, '0', STR_PAD_LEFT); ?></span></p>
+        <div class="ux__nav-barras" aria-hidden="true"><?php foreach ($T['casos'] as $i => $t): ?><span<?php echo $i === 0 ? ' class="is-on"' : ''; ?>></span><?php endforeach; ?></div>
+        <div class="ux__nav-flechas">
+            <button type="button" class="ux__nav-btn" data-ux-prev aria-label="<?php echo $es ? 'Caso anterior' : 'Previous case'; ?>"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+            <button type="button" class="ux__nav-btn" data-ux-next aria-label="<?php echo $es ? 'Caso siguiente' : 'Next case'; ?>"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+        </div>
+    </div>
+    <?php endif; ?>
 
     <ol class="ux__casos">
         <?php foreach ($T['casos'] as $i => $t):
@@ -131,12 +147,14 @@ $resumen = static function (array $C, int $k) use ($L) { $r = $C['resumen'][$k] 
         </li>
         <?php endforeach; ?>
     </ol>
+    </section>
 </main>
 
 <?php include 'php-elements/pie-contacto.php'?>
 <?php if ($vistaPisos): ?></div><?php endif; ?>
 
     <?php $sinBaraja = true; include 'php-elements/js-baraja.php'?>
+    <?php if ($vistaPisos): ?><script src="/js/ux-slider.js?v=<?php echo $assetVersion('js/ux-slider.js'); ?>" defer></script><?php endif; ?>
 
 
 </body>

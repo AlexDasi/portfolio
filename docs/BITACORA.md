@@ -990,3 +990,9 @@ Descargadas por el conector de Unsplash (queda registrada la descarga). Descarta
 - Producto (escritorio): vuelve la franja entera del acento en el caso señalado (antes, línea abajo, v26).
 - Sobre mí (escritorio): ATELIER con el nombre grande y botón en tinta; De dónde vengo con los años en círculo, como en móvil.
 - Marcha atrás: a3fc401 (v42).
+
+## 2026-11-30 — v44 · Producto en móvil: esfera en la portada y casos en slider lateral (ATELIER conv. 1523)
+- Alex (30/11, «sí, haz lo que me propones», feedback 340): en la portada de Producto vuelve la esfera, grande y medio cortada por la esquina de abajo, con la piel de la visita (data-esfera-habla: se carga al verse y se pausa al salir; sin dedo encima para no robar el scroll).
+- Los cinco casos en un solo piso con slider lateral, como el de la primera web: scroll horizontal nativo con imán, contador 01 / 05, barras de progreso y flechas (js/ux-slider.js). Producto en móvil = portada · casos · Hablamos.
+- QA: iPhone 13 (día y noche), SE e iPad Mini; en SE el titular estiraba la página (main a 379 px): arreglado.
+- Marcha atrás: 47fc93f (v43).

@@ -2680,8 +2680,7 @@ html.tema-dia body { --acento-texto: color-mix(in srgb, var(--accent-color) 40%,
 
   // Producto: la portada y cada caso, un piso
   .pagina-uxui--pisos main.ux { padding: 0 7vw !important; }
-  .pagina-uxui--pisos .ux__seccion { display: none; } // cada caso ya lleva su «01 / 05»
-  .pagina-uxui--pisos .ux__cab, .pagina-uxui--pisos .ux__caso {
+  .pagina-uxui--pisos .ux__cab, .pagina-uxui--pisos .ux__piso-casos { // v44: la portada y el slider de casos, un piso cada uno
     box-sizing: border-box;
     min-height: 100svh;
     margin: 0 !important;
@@ -2696,7 +2695,7 @@ html.tema-dia body { --acento-texto: color-mix(in srgb, var(--accent-color) 40%,
 @media (max-width: 1280px) and (min-height: 501px) and (hover: none) {
   body.pisos-movil:not(.pagina-uxui--pisos), html:has(> body.pagina-uxui--pisos) { scroll-snap-type: y mandatory; } // Producto hace scroll en html, no en body
   body.pagina-uxui--pisos { overflow: visible; overflow-x: clip; } // si el body es contenedor de scroll (sin moverse), se queda con los imanes y el html no imanta
-  .pisos-movil .sm-movil .pantalla--sm:not(.pie) .sm > *, .pagina-uxui--pisos .ux__cab, .pagina-uxui--pisos .ux__caso { scroll-snap-align: start; scroll-snap-stop: always; }
+  .pisos-movil .sm-movil .pantalla--sm:not(.pie) .sm > *, .pagina-uxui--pisos .ux__cab, .pagina-uxui--pisos .ux__piso-casos { scroll-snap-align: start; scroll-snap-stop: always; }
 }
 
 @media (max-width: 1280px) {
@@ -2900,4 +2899,92 @@ html.tema-dia body { --acento-texto: color-mix(in srgb, var(--accent-color) 40%,
   .banner__hoja--1, .banner__hoja--2 { display: none; }
   .banner__hoja--0 { inset: 0; }
   .banner__abanico { aspect-ratio: 16 / 10; width: 100%; }
+}
+
+// ============================================================
+// v44 (Alex, 30/11: «sí, haz lo que me propones»): Producto en móvil y tablet
+// · portada: la esfera grande, medio cortada por la esquina de abajo, con la piel de la visita (sin tocarla: el dedo es para bajar)
+// · casos: un solo piso con slider lateral (scroll nativo con imán), como el de la primera web: contador, barras, flechas
+// ============================================================
+.ux__nav, .ux__esfera { display: none; }
+@media (max-width: 1280px) {
+  .pagina-uxui--pisos .ux__cab { position: relative; overflow: hidden; justify-content: flex-start; padding-top: calc(110px + env(safe-area-inset-top)); margin: 0 -7vw !important; padding-left: 7vw; padding-right: 7vw; }
+  .pagina-uxui--pisos .ux__cab > :not(.ux__esfera) { position: relative; z-index: 1; }
+  .pagina-uxui--pisos .ux__esfera {
+    display: block;
+    position: absolute;
+    z-index: 0;
+    right: -30vw;
+    bottom: -14svh;
+    top: auto;
+    left: auto;
+    width: min(112vw, 62svh);
+    margin: 0;
+    translate: none;
+    scale: 1;
+    iframe { pointer-events: none; }
+  }
+
+  .pagina-uxui--pisos .ux__piso-casos { justify-content: center; gap: 0; min-width: 0; }
+  .pagina-uxui--pisos .ux__piso-casos > * { min-width: 0; } // si no, la tira entera ensancha la página
+  .pagina-uxui--pisos .ux__seccion { display: block; margin: 0 0 14px; }
+  .pagina-uxui--pisos .ux__nav { display: flex; align-items: center; gap: 16px; margin: 0 0 16px; }
+  .ux__nav-estado { margin: 0; font-size: 14px; letter-spacing: .08em; font-variant-numeric: tabular-nums; white-space: nowrap; span:first-child { font-weight: 600; } }
+  .ux__nav-total { margin-left: 6px; color: var(--tinta-suave); }
+  .ux__nav-barras { flex: 1; display: flex; gap: 5px; span { flex: 1; height: 2px; background: var(--linea); transition: background-color .3s ease; &.is-on { background: var(--accent-color); } } }
+  .ux__nav-flechas { display: flex; gap: 4px; margin-right: -10px; }
+  .ux__nav-btn {
+    display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--main-color); cursor: pointer;
+    svg { width: 20px; height: 20px; }
+    &:disabled { opacity: .25; cursor: default; }
+    &:not(:disabled):active { background: var(--accent-color); color: $tinta; }
+  }
+  .pagina-uxui--pisos .ux__casos {
+    display: flex;
+    gap: 14px;
+    margin: 0 -7vw !important;
+    padding: 0 7vw 4px;
+    list-style: none;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    max-width: 100vw;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 7vw;
+    scrollbar-width: none;
+    &::-webkit-scrollbar { display: none; }
+  }
+  .pagina-uxui--pisos .ux__casos .ux__caso {
+    flex: 0 0 min(82vw, 440px);
+    min-height: 0;
+    padding: 0;
+    display: block;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+  .pagina-uxui--pisos .ux__caso .ux__img { display: block; aspect-ratio: 16 / 11; border-radius: 10px; overflow: hidden; img { width: 100%; height: 100%; object-fit: cover; } }
+  .pagina-uxui--pisos .ux__caso .ux__info { padding-top: 14px; }
+  .pagina-uxui--pisos .ux__caso .ux__dato--papel { display: none; } // en la tarjeta, el reto; el papel, dentro del caso
+}
+@media (max-width: 1280px) and (max-height: 640px) {
+  .pagina-uxui--pisos .ux__caso .ux__dato { display: none; }
+  .pagina-uxui--pisos .ux__nav { margin-bottom: 10px; }
+}
+@media (min-width: 700px) and (max-width: 1280px) {
+  .pagina-uxui--pisos .ux__casos .ux__caso { flex-basis: min(46vw, 460px); }
+  .pagina-uxui--pisos .ux__esfera { width: min(70vw, 60svh); right: -14vw; }
+}
+@media (max-width: 1280px) {
+  // v44 · QA en SE: el titular ancho estiraba la página (main a 379 px en 320): que nada ensanche main y el titular cabe
+  .pagina-uxui--pisos main.ux { width: 100%; max-width: 100vw; min-width: 0; box-sizing: border-box; }
+  .pagina-uxui--pisos .ux__titulo { font-size: min(16.5vw, 120px); }
+}
+@media (max-width: 1280px) and (max-height: 640px) {
+  .pagina-uxui--pisos .ux__casos .ux__caso { flex-basis: 76vw; }
+  .pagina-uxui--pisos .ux__caso .ux__nombre { font-size: 24px; }
+  .pagina-uxui--pisos .ux__caso .ux__sub { font-size: 14px; line-height: 1.4; }
+  .pagina-uxui--pisos .ux__nav-flechas { margin-right: -12px; }
+  .pagina-uxui--pisos .ux__nav { gap: 10px; }
+  .pagina-uxui--pisos .ux__caso .ux__info { padding-top: 10px; }
+  .pagina-uxui--pisos .ux__seccion { margin-bottom: 8px; }
+  .pagina-uxui--pisos .ux__piso-casos { padding-top: calc(64px + env(safe-area-inset-top)); padding-bottom: 16px; }
 }
